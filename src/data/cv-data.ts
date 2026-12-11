@@ -9,8 +9,8 @@ export const initialCVData: CVData = {
     location: "Remoto · LATAM",
     email: "contacto@tudominio.com",
     availability: "Disponible para proyectos y consultoría",
-    githubUrl: "https://github.com/tu-usuario",
-    linkedinUrl: "https://linkedin.com/in/tu-usuario",
+    githubUrl: "https://github.com/DezuGann",
+    linkedinUrl: "https://www.linkedin.com/in/josue-albornoz",
     websiteUrl: "https://tudominio.com",
   },
   experiences: [

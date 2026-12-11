@@ -9,6 +9,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
+import { LinkedInShowcase } from "@/components/LinkedInShowcase";
 import { Navbar } from "@/components/Navbar";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { getCVData } from "@/lib/cv-repository";
@@ -96,6 +97,13 @@ export default async function HomePage() {
                   </a>
                 )}
               </div>
+
+              <LinkedInShowcase
+                profile={profile}
+                experiences={experiences}
+                skillGroups={skillGroups}
+                education={education}
+              />
             </div>
 
             {/* Tarjeta de arquitectura y métricas del perfil */}
