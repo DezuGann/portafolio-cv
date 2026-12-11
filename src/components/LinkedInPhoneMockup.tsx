@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
   Briefcase,
@@ -131,6 +131,8 @@ function LinkedInIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
   );
 }
 
+const PIXEL_TILES = Array.from({ length: 120 }, (_, i) => ((i * 37 + 13) % 10) * 14);
+
 export function LinkedInPhoneMockup({ linkedinUrl, onClose }: LinkedInPhoneMockupProps) {
   const [activeTab, setActiveTab] = useState<SectionTab>("todo");
   const [aboutExpanded, setAboutExpanded] = useState(false);
@@ -138,6 +140,12 @@ export function LinkedInPhoneMockup({ linkedinUrl, onClose }: LinkedInPhoneMocku
   const [skillFilter, setSkillFilter] = useState<SkillFilter>("Todo");
   const [showAllSkills, setShowAllSkills] = useState(false);
   const [isFollowing, setIsFollowing] = useState(false);
+  const [pixelDone, setPixelDone] = useState(false);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setPixelDone(true), 400);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const displayUrl = linkedinUrl.replace(/^https?:\/\//, "");
   const filteredSkills =
@@ -151,7 +159,22 @@ export function LinkedInPhoneMockup({ linkedinUrl, onClose }: LinkedInPhoneMocku
   }
 
   return (
-    <div className="mx-auto w-full max-w-[350px] rounded-[28px] border-[3px] border-zinc-700 bg-[#f4f2ee] p-2 text-zinc-900 shadow-2xl shadow-cyan-950/40">
+    <div className="relative mx-auto w-full max-w-[350px] overflow-hidden rounded-[28px] border-[3px] border-zinc-700 bg-[#f4f2ee] p-2 text-zinc-900 shadow-2xl shadow-cyan-950/40">
+      {/* Transición rápida por píxeles sin delay */}
+      {!pixelDone && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-30 grid grid-cols-10 grid-rows-12"
+        >
+          {PIXEL_TILES.map((delayMs, idx) => (
+            <span
+              key={idx}
+              style={{ animationDelay: `${delayMs}ms` }}
+              className="animate-pixel-tile bg-[#07090f]"
+            />
+          ))}
+        </div>
+      )}
       {/* Barra superior tipo navegador móvil */}
       <div className="flex items-center justify-between gap-2 rounded-t-[20px] border-b border-zinc-200 bg-white px-3 py-2">
         <div className="flex min-w-0 items-center gap-1.5 rounded-full bg-zinc-100 px-2.5 py-1">
